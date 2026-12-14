@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Personality Types</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap"
+      rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <style>
+      body {
+        font-family: 'Noto Sans', sans-serif;
+      }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-300 via-pink-200 to-yellow-100 text-black min-h-screen overflow-x-hidden">
+
+    <div class="relative z-10 px-4 sm:px-6 md:px-12 py-10 max-w-7xl mx-auto">
+
+     <!-- Header/Navigation (UPDATED) -->
+    <header
+        class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-white/60 backdrop-blur-md rounded-lg px-6 py-4 mb-10 shadow text-black">
+        <div class="text-xl font-bold">PersonaPath</div>
+        <nav class="flex flex-wrap justify-center items-center gap-4 text-sm font-medium">
+            <a href="about.html" class="bg-red-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-red-700 transition duration-150 shadow-md">About</a>
+            <a href="types.html" class="bg-red-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-red-700 transition duration-150 shadow-md">Types</a>
+            <a href="login.html" class="bg-red-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-red-700 transition duration-150 shadow-md">Login</a>
+        </nav>
+    </header>
+
+      <h1 class="text-5xl sm:text-8xl lg:text-8xl font-black text-center bg-clip-text text-transparent bg-gradient-to-r from-red-900 via-pink-400 to-yellow-200 tracking-wide uppercase mb-10">
+          TYPES
+      </h1>
+
+      <div class="flex flex-col items-center justify-start p-6 bg-white bg-opacity-70 rounded-xl shadow-lg">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4 text-red-800 text-center">Explore the 16 Personality Types</h2>
+        <p class="text-base text-black text-center mb-8 max-w-2xl">
+          Discover your unique personality type and unlock insights into your strengths, weaknesses, and how you
+          interact with the world. Click on a card to learn more about a specific type (future feature).
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="50">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCYeMqW338WMHh6vQexSRbua5eQol0szr8rybBUvTefQQ8L4ysPY9HemWgz_3PynbKVy4U3lhPUOgAmpluyM24PpmxMunzDLiR68i-HFUjvfPLnuPTxzNgBfTgNHOG0QhpwMFgOHQZBhneS3dpYAJ5wE6K9kBYLHstaQnJLVjod_p2jjQJoW8kun-TOfTQIc9xSTy95on9WnpyBcMePNIYMFruTeFtt6mc7qFVfYn1nayEOCZ6NWyhIGSDiFpw9BqJ0F5pETsqd9CAS");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Architect (INTJ)</h3>
+              <p class="text-sm text-gray-600">Imaginative and strategic thinkers, with a plan for everything.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuARg-XnlEp5JKwO0ic7hlKXtph7mJ4kO9ltoBhH5B9KlCNqTXpKjIbaYlHSHftaz-eFAr7SJkoY17AUUhII6ooqFFqyRrWXMu-nOITa2UYiWj4T58bpidnJiiAHZmOiHjPssYrhST-JPB4cOSNT2pZyQw0uuusXQxsAntOa3t8HdNlKhInQRUnLgOCacuzlpV9Hm50iOzzWyQiwh_WDPCaIzL6xf5PHXCXjGpRwdm8ELwzRIQfchmYFLDyBincXFQLzTxgl9DcCVL4s");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Logician (INTP)</h3>
+              <p class="text-sm text-gray-600">Innovative inventors with an unquenchable thirst for knowledge.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="150">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBy0XbuGVjsheSKFf247HL0TQ14YBM05K_yxkbO2FwgSzAoKJoTTew1uCifCApcBQeXUiuKfkKv_YZuLnwflFHaopgSqE_UdJxWEiE3HS7S6ECCWgiiadNh02ZX5XctldrqxuIAgJ8jcK6_nai3mRWdQkrovQXAVmezkgHyq0TUAclXUqdd7W5KSnHcxz_LhFqbR4jZchKH7BUkED95Hk8E3RQVUAxhHjHKFWUf2CuS55Pa2-lFhXtJOyxo9NYaf122DIUFbIiAj8i9");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Commander (ENTJ)</h3>
+              <p class="text-sm text-gray-600">Bold, imaginative and strong-willed leaders.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDEduLyMsMzGF55jmeG8ht3-dYMjtcf3qZzOqyeeW7dPf_SSUURqW7bLJduBeXH-1itHuOC4GWlXHHBxB7Lx7YA8r8x8iBTPc22LahRpyMJ2HpyFwdR1mTT2E2sKPT3ZRothol_3cQbws2jPet4kv_BmgSD_Vf87GFp63nh3dBaNpSGmzXH9faWt89nc0E3Gf9a0t15vOyeA0fvyw9CiiMD0hUZhlHrKe_wylTxv4DmhoalcXfPUfAzNqQI3N2Du6aJ1acQ5HJ31iQj");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Debater (ENTP)</h3>
+              <p class="text-sm text-gray-600">Smart and curious thinkers who cannot resist a challenge.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="250">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDj_YNmo7yOOW4W8nvDaAKzFfxG1YDcQMRMVLu4o03yPOgR-lOhH7jVLsU6eYYrVSs299ahNoqvbiq_muyifHz2rtkYD3bFxJrX6F2zTrXfBsN3AI_bb6pq01tHyNdYIgx-wtLUFJAnCaEbXBeDWYL5jtNvLdEGURaHBaNfnnLKEST0DkIcAxdW1yvlNn-nrcUSX3ZD_9y64uMiItAZf8eu7uveHo8LuL1Wx2OygGChV9WTNSx8zZy5dGdM5335TOIXdaSHbir5WLig");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Advocate (INFJ)</h3>
+              <p class="text-sm text-gray-600">Quiet and mystical, yet very inspiring and tireless idealists.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcg5FW27cc46OtdFvE-iL-_rmZ92WxN3IwLUXSMRSK_X-TpWyDtjV9AhLRO62boJH0fmmn3X-4ltZs6Le3dGLZwMbQUi91qkuR3baihwnyNI6XmKSXvH8TeBbIoF4OAsfOtm3VJZInEAemdVm3b_zZs9ufd16W1slcDXnPQ2Vi-m5OTNBM0-fuXpJeu322vqCf-4aEVYsDRVrOAxC_6XcWaMRnQi6XZTvwRt01uh5A3wAwQPsRDV8FH74qwZOBNcl-JDr4RCD-Pl1N");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Mediator (INFP)</h3>
+              <p class="text-sm text-gray-600">Poetic, kind and altruistic people, always eager to help a good cause.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="350">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5GB8BcPXL8V0jB3YzOWHlIYDljv6FG23ckbZgK4hiR5W1s4O1JnupP-8n1pNbfsSpTBUAuvfP5tjHPGJJaX0XqCS3SmccD_Uh723MTvlVVer_PzYT5L95A_IYR5efvq29zOoCyhN84wOgKg0HYBfD5KtNtizd_e1qtwEh2xeS6bsuFFucc0gp-DrgElsrL61Tmy7HfTQ3-TRg40Cxdra1qM20eSEh2AgkUQQ78lCG1cbv5-l0zFrBQo2sfDHxJhbV69yGWpZgE3JI");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Protagonist (ENFJ)</h3>
+              <p class="text-sm text-gray-600">Charismatic and inspiring leaders, able to mesmerize listeners.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAkIlVP4P2NTugjj57MwfcVR8AF4lAJthU_67-dlqp7b-_hiVgGM_zSs31HU1oZWr0F-RUpnBKbNgz5xoV4o7uShJMLkGDjctOBLuLAGj4iiQ8O7KHZBerzfWehASePU5dsRcX51PKEq-3HbbXCeIE0SoByjJ_Hvlglsno6fu2YC6VeFhCzkLGuZWRymbuitufk_qSxAvkEvf90UR7CNOPFl46U-p99_vJpQXG3_CZps13xzP7hPnYrRu1DhL6BzRr4bceNT_H744nq");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Campaigner (ENFP)</h3>
+              <p class="text-sm text-gray-600">Enthusiastic, creative and sociable free spirits.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="450">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDClG35Hq4QA3XVof34yZNyTjwkA_0yTtwO_iCrFFIVENK1FIh29A9YWKCktXTKqCnIflLDPr5XOlSTG7KxUEXVxOiK45JifFLTOiO0M6lLYC6sgZvkwm_sOJmEz9o1fO6DjOW17WxDhEgmR7BuByMbTrWrYkxI9Rp6QMmEEQuGgjo7Yc_4uiO_AYyhqEkTO_IZbrV3rAcWs8uQnl_lGQZTvqUEILXOE0sEqUr18Z63tlJF_ENlhSzPBo6BVOcQi_CdZI47J81FwOYA");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Logistician (ISTJ)</h3>
+              <p class="text-sm text-gray-600">Practical and fact-minded individuals, whose reliability is unmatched.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="500">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3aKnCIm9P2sJflG01XOcK5zWae3ciPE6nDW8S_5_5b37V4Ymp4MHL9CpIl-YWjTKl6HbJUZClRhyWiXULoSUbofCvWRIwq50Vue883MOrBvvUf4t7Db3kJBHjplXKbGbLx0w-znZmuKNPE8GAomw-y2dvkFYeSLfiLi-GiYNk2fdj_Eqn2ZnMSVm0pG1t7k8NAIzakoWZ9QdTQlrpwvPNdBLci9H7txHzxLTAf3EW0tR5ToVVX12Mj42yxeKS3OxzB4XPa7LFCiSr");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Defender (ISFJ)</h3>
+              <p class="text-sm text-gray-600">Dedicated and warm protectors, always ready to help loved ones.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="550">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDCvYeuFVtVd61Z8N4wyhEIPrLpbMVJdzGf5gLQ6FEJfn3nPRpjHlM1T9eEubyzslnlJMRzSCPkyA2KjuXTAGmV3CLyUjkngnzaC0O3zESUuHhOYFQSS_NH986xf1mRBk6c6G4Duqh9VfOZdFcw9iOsW8KKAYMfxB6P2sTJjpsuQxfKE7ncgh0yl07oxVFm25oBYkj8SwH-NFz4gDxIgcv8O7GSFAiJ3hoCGKGdO6bUXhrwf1OrRTvt6GRRfdw3CIv9eV52W9CodLPs");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Executive (ESTJ)</h3>
+              <p class="text-sm text-gray-600">Excellent administrators, unsurpassed at managing things and people.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="600">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDaVwsJNm5_w4yayY4T1hJBuJaYgIe7vC0IDP6kvAnpie4g5TuqeLjGcuGfT1jobCKuaEz6TplqfV9N5q5CJwRAz2cjXgX8G4cnjVKFafrRfhhXuzSo_4aKynRa5m2waWOIJD5juQPPZH0Xx51Kzda_MPIMpEFWixP2d3P8MFyZM6ggkJ4fH2jgGv5PHMm6ce_N4DoFGrxC_Bw9J-ncT9gmrK6PxYig1aF-guhO3sb_lQSopNpVl1W2ake9E2nXrbN5ouXK1Z8h06CH");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Consul (ESFJ)</h3>
+              <p class="text-sm text-gray-600">Extraordinarily caring, social and popular people, always eager to help.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="650">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBDjeX1fph-JZz5_PyQTtdFpnMdYDjg35u4n72T7NxoR-rctN05HVuQhLCaov3F2n-Gf4sYVCCWpWKPUPeOlwVbYRR7A9q_FF8eXwvzXtGVc_fbwvC3Wso7MTqa1Gv5IOAQ3yelOtTsuSIB4HD2lYQHWWLmZ8aVeSMW9C-iZoZuWAxbE-34JHrDbRRgOTZsDa4jip4UGZk6dU1vOW2357AakioO93FnAYogdT7Qqv0vU32RH9jw-RA33aPH98Lv4ukNeMTpEv0eSCq8");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Virtuoso (ISTP)</h3>
+              <p class="text-sm text-gray-600">Bold and practical experimenters, masters of all kinds of tools.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="700">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpHqv_HJAkE8uL39jp8eR8PKR8YwDTIr8EdnswwPOH39YeVA4FdxYau3Z-GWSIt3UIrHRPIGwtF9yd0wtO01-5i7P8fNAhwDV50fqgwgT4XHskuB_mAlCGGvLKoDL2OzWHs9V_D0QFcrItR4tyMojgrWkjjwA9kjWoPmcQBHl1dkJo-249FubcEQXfNt_EDpo5qAhT8jcyCtjIzyjmnZaN0cJfY7u74p7aHmj6lvXxnsXzm6MNLs-HY64Yvc1cGLVNPt7eGeGm3HCA");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Adventurer (ISFP)</h3>
+              <p class="text-sm text-gray-600">Flexible and charming artists, always ready to explore new things.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="750">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDyIFsb-sotCCeN6hpg632L_Q2Vvi0qBbtqO4PNc6wlR5gRy_j3d6dqdBV-YSG5aTKCc_-u7fsH6l9kx526iQ6ddtcY129wushvdXrXPK4Vzv9FH-6vcQDBG8YT8wRS5WWDhI_7vJs4oqdfEI21YqZcDocwwrOsMt3B-WHVpIhn9uTDcP8JDDNXl6h0oVKUVYfTR5WrBjy74rb3BTWqkhSXbkghNN8VbAsd-dXFTTyFQK_DlDXtm24Cc8yn0wqZYnOTbwbnEZuh_0te");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Entrepreneur (ESTP)</h3>
+              <p class="text-sm text-gray-600">Smart, energetic and very perceptive people, living on the edge.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-4 transition transform hover:scale-[1.03] hover:shadow-xl cursor-pointer" data-aos="fade-up" data-aos-delay="800">
+            <div class="w-full aspect-square bg-cover bg-center rounded-lg mb-3"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBQFCHzQBLpskOy1EBI1DAJXEVVZNzvceYXR_hZBrcOxOrwbn0_klTvu49AfOGFYkJRkcvLIl_GNnEdMpcu4nKOaxf-Rqyt2gdtT8rzD311co3tdK3B3PF0KqRN7aShRmiWORms1ilxgvgw9HayVBTScl0H6e44HDoWtBOnq0vnGZ5h1_majCi9KagLKlxCffZQpaST2-ZY9MYqyHwpZHSxvVno_jrkgDJTr8UetgssEsbccj7xujJ0qMpZ7AKyegiRZP46xhxZCXCc");'>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-semibold text-[#1b0d12] text-lg">The Entertainer (ESFP)</h3>
+              <p class="text-sm text-gray-600">Spontaneous, energetic and enthusiastic people, never boring.</p>
+            </div>
+          </div>
+
+        </div> <div class="flex justify-center pt-8">
+          <p class="text-gray-700 text-sm font-normal leading-normal text-center max-w-xl">
+            All personality types are equal, and there are no better or worse types. Each type has its own unique strengths and areas to grow.
+          </p>
+        </div>
+
+
+      </div> <div class="mt-8 flex justify-center">
+        <a href="home.html"
+          class="inline-block bg-red-600 text-black font-bold text-lg px-8 py-4 rounded-full shadow hover:bg-red-700 transition duration-300 transform hover:scale-105">
+          Back 
+        </a>
+      </div>
+      
+    </div> <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      easing: 'ease-in-out',
+      duration: 700
+    });
+  </script>
+</body>
+<footer class="text-center text-xs text-gray-600 mt-10 pb-4">
+    &copy; 2025 PersonaPath.
+  </footer>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PersonaPath - Login (Fixed)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+  <!-- Main Script -->
+  <script type="module">
+    import {
+      auth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword
+    } from './firebase-init.js'; // Make sure firebase-init.js exists
+
+    const loginForm = document.getElementById('auth-form');
+    const toggleAuthButton = document.getElementById('toggle-auth');
+    const submitButton = document.getElementById('submit-button');
+    const title = document.getElementById('auth-title');
+    const messageBox = document.getElementById('error-message');
+
+    let isLoginMode = true;
+
+    // --- Utility Functions ---
+    function showAuthMessage(message, isError = false) {
+      messageBox.textContent = message;
+      messageBox.className =
+        `p-3 mt-4 rounded-lg text-sm text-center font-medium transition-all duration-300 ${isError ? 'bg-red-500 text-white' : 'bg-green-500 text-white'} visible opacity-100`;
+      setTimeout(() => {
+        messageBox.className =
+          'p-3 mt-4 rounded-lg text-sm text-center font-medium transition-all duration-300 invisible opacity-0';
+      }, 5000);
+    }
+
+    function toggleLoading(isLoading) {
+      submitButton.disabled = isLoading;
+      submitButton.innerHTML = isLoading
+        ? '<div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div> Processing...'
+        : (isLoginMode ? 'Sign In' : 'Create Account');
+    }
+
+    // Toggle between Login and Sign Up
+    window.toggleMode = () => {
+      isLoginMode = !isLoginMode;
+      title.textContent = isLoginMode ? 'Welcome Back!' : 'Create Your Account';
+      submitButton.textContent = isLoginMode ? 'Sign In' : 'Create Account';
+      toggleAuthButton.textContent =
+        isLoginMode ? 'New user? Create an account.' : 'Already have an account? Sign In.';
+      messageBox.classList.add('invisible', 'opacity-0');
+    };
+
+    // --- Authentication Logic ---
+    function handleAuth(event) {
+      event.preventDefault();
+      toggleLoading(true);
+
+      const email = loginForm.email.value;
+      const password = loginForm.password.value;
+
+      if (isLoginMode) {
+        // Sign In
+        signInWithEmailAndPassword(auth, email, password)
+          .then(() => {
+            showAuthMessage('Login successful! Redirecting...', false);
+          })
+          .catch((error) => {
+            showAuthMessage(error.message, true);
+          })
+          .finally(() => {
+            toggleLoading(false);
+          });
+      } else {
+        // Sign Up
+        createUserWithEmailAndPassword(auth, email, password)
+          .then(() => {
+            showAuthMessage('Sign up successful! Redirecting...', false);
+          })
+          .catch((error) => {
+            showAuthMessage(error.message, true);
+          })
+          .finally(() => {
+            toggleLoading(false);
+          });
+      }
+    }
+
+    // Listener for auth state change
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // User is signed in, redirect to quiz page
+        window.location.href = "mbti.html";
+      }
+    });
+
+    // Attach form submit
+    loginForm.addEventListener('submit', handleAuth);
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-300 via-pink-200 to-yellow-100 text-black min-h-screen overflow-x-hidden">
+
+  <div class="flex flex-col items-center justify-center min-h-screen p-4 py-12">
+
+    <div class="w-full max-w-md">
+      <div
+        class="bg-white/90 backdrop-blur-sm p-8 sm:p-10 rounded-xl shadow-2xl border-t-8 border-red-500 transition-all duration-500">
+
+        <h1 id="auth-title"
+          class="text-3xl font-bold text-center mb-6 text-red-800 transition-all duration-300">
+          Welcome Back!
+        </h1>
+
+        <div id="error-message"
+          class="p-3 mb-4 rounded-lg text-sm text-center font-medium invisible opacity-0 transition-all duration-300">
+        </div>
+
+        <form id="auth-form" class="space-y-6">
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+            <input type="email" name="email" id="email" required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-red-500 focus:border-red-500 transition duration-150"
+              placeholder="you@example.com">
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+            <input type="password" name="password" id="password" required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-red-500 focus:border-red-500 transition duration-150"
+              placeholder="••••••••">
+          </div>
+
+          <div>
+            <button type="submit" id="submit-button"
+              class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-lg text-lg font-semibold text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-300 transform hover:scale-[1.01]">
+              Sign In
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-6 text-center">
+          <button id="toggle-auth"
+            class="text-sm font-medium text-red-600 hover:text-red-700 transition duration-150"
+            onclick="window.toggleMode()">
+            New user? Create an account.
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 flex justify-center">
+      <a href="home.html"
+        class="inline-block bg-red-600 text-white font-bold text-lg px-8 py-4 rounded-full shadow hover:bg-red-700 transition duration-300 transform hover:scale-105">
+        Back
+      </a>
+    </div>
+  </div>
+
+  <footer class="text-center text-xs text-gray-600 pb-4">
+    &copy; 2025 PersonaPath.
+  </footer>
+ 
+</body>
+
+</html>

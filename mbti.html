@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBTI Test | Discover Yourself</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+
+    .scale-radio:checked+label {
+      background-color: #f87171;
+      color: white;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    }
+
+    .scale-radio {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .scale-label {
+      transition: all 0.2s;
+      cursor: pointer;
+      text-align: center;
+    }
+  </style>
+  <script src="firebase-config.js"></script>\n</head>
+
+<body class="bg-gradient-to-br from-indigo-300 via-pink-200 to-yellow-100 min-h-screen p-4 flex flex-col items-center">
+
+  <header class="text-center mb-6 mt-4 w-full">
+    <h1 class="text-4xl font-extrabold text-red-800 mb-2">
+      PersonaPath MBTI Assessment
+    </h1>
+    <p class="text-gray-700 max-w-xl mx-auto">
+      Rate how much you agree with the following statements.
+    </p>
+  </header>
+
+  <div id="message-box"
+    class="p-3 mb-4 rounded-lg text-sm text-center font-medium invisible opacity-0 transition-all duration-300 w-full max-w-4xl">
+  </div>
+
+  <form id="mbtiForm" class="w-full max-w-4xl space-y-4">
+    <div id="questions-container" class="space-y-4"></div>
+
+    <div class="mt-8 pb-12">
+      <button type="submit" id="submit-button"
+        class="w-full flex justify-center py-4 px-4 border border-transparent rounded-full shadow-xl text-xl font-bold text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-300 transform hover:scale-[1.005]">
+        Get My PersonaPath
+      </button>
+    </div>
+  </form>
+
+  <div id="mbti-result" class="text-3xl font-bold text-red-800 mt-6 p-4 rounded-xl"></div>
+
+  <footer class="text-center text-xs text-gray-600 mt-10 pb-4">
+    &copy; 2025 PersonaPath.
+  </footer>
+
+  <script type="module">
+    // NOTE: This script assumes you have 'firebase-init.js' and 'data.js' files
+    // in the same directory, containing Firebase initialization and the QUESTIONS array.
+    import { auth, db, onAuthStateChanged, setDoc, doc } from './firebase-init.js';
+    import { QUESTIONS } from './data.js';
+
+    let currentUserId = null;
+
+    const messageBox = document.getElementById('message-box');
+    const submitButton = document.getElementById('submit-button');
+    const form = document.getElementById('mbtiForm');
+    const questionsContainer = document.getElementById('questions-container');
+
+    function showMessage(message, isError = false) {
+      messageBox.textContent = message;
+      messageBox.className =
+        `p-3 mb-4 rounded-lg text-sm text-center font-medium transition-all duration-300 ${isError ? 'bg-red-500 text-white' : 'bg-green-500 text-white'} visible opacity-100 w-full max-w-4xl`;
+      setTimeout(() => {
+        messageBox.classList.add('invisible', 'opacity-0');
+      }, 5000);
+    }
+
+    function toggleLoading(isLoading) {
+      submitButton.disabled = isLoading;
+      submitButton.innerHTML = isLoading
+        ? '<div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div> Processing...'
+        : 'Get My PersonaPath';
+    }
+
+    // --- AUTH & QUIZ RENDER ---
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUserId = user.uid;
+        console.log("User authenticated:", currentUserId);
+        renderQuestions();
+      } else {
+        console.log("User not signed in. Redirecting to login.");
+        window.location.href = "login.html";
+      }
+    });
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = QUESTIONS.map((q, index) => {
+        const qNumber = index + 1;
+        const fieldsetName = `q${qNumber}-${q.type}`;
+        return `
+          <div class="bg-white p-6 rounded-2xl shadow-xl space-y-4">
+            <p class="text-xl font-semibold text-gray-800">${qNumber}. ${q.text}</p>
+            <fieldset class="flex justify-between items-center bg-gray-50 rounded-lg p-3">
+              <span class="text-sm font-medium text-red-600">Strongly Disagree</span>
+              ${[1, 2, 3, 4, 5].map(value => `
+                <div class="flex flex-col items-center">
+                  <input type="radio" id="${fieldsetName}-${value}" name="${fieldsetName}" value="${value}" class="scale-radio" required>
+                  <label for="${fieldsetName}-${value}" class="scale-label w-10 h-10 flex items-center justify-center rounded-full text-gray-700 hover:bg-red-200 transition">${value}</label>
+                </div>
+              `).join('')}
+              <span class="text-sm font-medium text-green-600">Strongly Agree</span>
+            </fieldset>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- CALCULATION ---
+    function calculateResult(scores) {
+      let finalType = "";
+      finalType += (scores.E > scores.I) ? 'E' : 'I';
+      finalType += (scores.S > scores.N) ? 'S' : 'N';
+      finalType += (scores.T > scores.F) ? 'T' : 'F';
+      finalType += (scores.J > scores.P) ? 'J' : 'P';
+      return finalType;
+    }
+
+    async function handleSubmit(event) {
+      event.preventDefault();
+
+      if (!currentUserId) {
+        showMessage("Please wait for authentication to complete.", true);
+        return;
+      }
+
+      toggleLoading(true);
+
+      const formData = new FormData(form);
+      const scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
+      QUESTIONS.forEach((q, index) => {
+        const fieldsetName = `q${index + 1}-${q.type}`;
+        const value = parseInt(formData.get(fieldsetName));
+        if (isNaN(value)) return;
+
+        // The raw value is 1 (Strongly Disagree) to 5 (Strongly Agree).
+        // The adjusted score is 0 to 4 (value - 1).
+        const adjustedScore = value - 1;
+
+        let pole1Key, pole2Key; 
+
+        if (q.type === 'EI') {
+          pole1Key = 'E'; pole2Key = 'I';
+        } else if (q.type === 'SN') {
+          pole1Key = 'S'; pole2Key = 'N';
+        } else if (q.type === 'TF') {
+          pole1Key = 'T'; pole2Key = 'F';
+        } else if (q.type === 'JP') {
+          pole1Key = 'J'; pole2Key = 'P';
+        } else {
+          return; 
+        }
+        
+        // **CORRECTED SCORING LOGIC**
+        // Score both poles simultaneously for each question.
+        if (q.reverse) {
+          // If reversed, high agreement scores the OPPOSITE pole (pole2Key)
+          // and low agreement scores the PRIMARY pole (pole1Key).
+          scores[pole2Key] += adjustedScore;
+          scores[pole1Key] += (4 - adjustedScore);
+        } else {
+          // If not reversed, high agreement scores the PRIMARY pole (pole1Key)
+          // and low agreement scores the OPPOSITE pole (pole2Key).
+          scores[pole1Key] += adjustedScore;
+          scores[pole2Key] += (4 - adjustedScore);
+        }
+        // END CORRECTED SCORING LOGIC
+      });
+
+      // The previous flawed mirroring logic has been removed.
+
+      const finalType = calculateResult(scores);
+
+      try {
+        await setDoc(doc(db, "results", currentUserId), {
+          type: finalType,
+          scores,
+          timestamp: new Date().toISOString(),
+        });
+
+        showMessage("Success! Redirecting...", false);
+        setTimeout(() => {
+          window.location.href = "result.html?type=" + finalType;
+        }, 1200);
+      } catch (error) {
+        console.error("Save error:", error);
+        showMessage("Error saving result. Redirecting anyway.", true);
+        setTimeout(() => {
+          window.location.href = "result.html?type=" + finalType;
+        }, 1200);
+      } finally {
+        toggleLoading(false);
+      }
+    }
+
+    form.addEventListener('submit', handleSubmit);
+  </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your PersonaPath Result</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans', sans-serif;
+        }
+
+        .mbti-type-display {
+            letter-spacing: 0.15em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-button.active {
+            background-color: #991b1b;
+            /* bg-red-700 */
+            color: white;
+            border-bottom: 4px solid #f97316;
+            /* border-orange-500 */
+        }
+
+        /* Utility class for lists */
+        .detail-list {
+            list-style: none;
+            padding-left: 0;
+            text-align: left;
+        }
+
+        /* Custom bullet point styling */
+        .detail-list li::before {
+            content: "•";
+            color: #ef4444;
+            /* text-red-500 */
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gradient-to-br from-indigo-300 via-pink-200 to-yellow-100 min-h-screen p-4 flex flex-col items-center justify-start py-10">
+
+    <main class="w-full max-w-4xl bg-white rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-8">
+        <header>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-red-800">
+                Your PersonaPath Result
+            </h1>
+            <p class="mt-2 text-xl text-gray-700">
+                You have completed the quick assessment!
+            </p>
+        </header>
+
+        <section
+            class="p-6 bg-red-50 rounded-2xl border-4 border-red-300 transform transition duration-500 hover:scale-[1.01]">
+            <p class="text-2xl font-semibold text-gray-800 mb-4">Your Personality Type is:</p>
+            <h2 id="result-type"
+                class="text-7xl sm:text-9xl font-black text-red-600 mbti-type-display transform transition duration-500 ease-in-out">
+                ****
+            </h2>
+            <p id="result-tagline" class="text-xl mt-4 text-red-700 font-bold">
+                </p>
+            <p id="result-description-summary" class="text-lg mt-2 text-gray-600 font-medium max-w-xl mx-auto">
+                </p>
+        </section>
+
+        <section class="bg-gray-100 rounded-2xl p-4 shadow-inner">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2 border-red-300">Detailed Insights</h3>
+
+            <div id="tab-buttons" class="flex flex-wrap justify-center gap-2 mb-4">
+                <button data-tab="strengths"
+                    class="tab-button active flex-1 min-w-0 sm:min-w-[150px] py-2 px-3 text-base font-semibold rounded-t-lg bg-red-700 text-white transition-colors duration-200 hover:bg-red-700">
+                    Strengths
+                </button>
+                <button data-tab="weaknesses"
+                    class="tab-button flex-1 min-w-0 sm:min-w-[150px] py-2 px-3 text-base font-semibold rounded-t-lg bg-red-500 text-white transition-colors duration-200 hover:bg-red-700">
+                    Weaknesses
+                </button>
+                <button data-tab="relationships"
+                    class="tab-button flex-1 min-w-0 sm:min-w-[150px] py-2 px-3 text-base font-semibold rounded-t-lg bg-red-500 text-white transition-colors duration-200 hover:bg-red-700">
+                    Relationships
+                </button>
+                <button data-tab="career"
+                    class="tab-button flex-1 min-w-0 sm:min-w-[150px] py-2 px-3 text-base font-semibold rounded-t-lg bg-red-500 text-white transition-colors duration-200 hover:bg-red-700">
+                    Career & Legacy
+                </button>
+                <button data-tab="self_awareness"
+                    class="tab-button flex-1 min-w-0 sm:min-w-[150px] py-2 px-3 text-base font-semibold rounded-t-lg bg-red-500 text-white transition-colors duration-200 hover:bg-red-700">
+                    Self-Awareness
+                </button>
+            </div>
+
+            <div id="tab-content-container"
+                class="bg-white p-6 rounded-b-xl rounded-t-lg shadow-md min-h-[300px] text-left">
+                </div>
+        </section>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+            <a href="types.html"
+                class="bg-red-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-red-700 transition duration-300">
+                Explore All 16 Types
+            </a>
+            <a href="home.html"
+                class="bg-yellow-300 text-black font-bold py-3 px-8 rounded-full shadow-lg hover:bg-yellow-400 transition duration-300">
+                Back to Home
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Comprehensive data for all 16 personality types (Famous examples removed)
+        const TYPE_DETAILS = {
+            "ESTJ": {
+                name: "The Executive",
+                description: "The pillar of efficiency, ensuring order, structure, and tradition are upheld.",
+                strengths: ["Decisive, practical, and highly dedicated to duty", "Exceptional organizers; implement complex logistics flawlessly", "Strong work ethic, reliable, and grounded in verifiable facts", "Direct, honest communicators who clarify expectations"],
+                weaknesses: ["Can be inflexible and resistant to change (stubborn)", "Tendency to be overly judgmental of perceived laziness or inefficiency", "May overlook emotional complexities in favor of logic", "Overly concerned with status and following established procedures"],
+                relationships: "Seek stable, committed, and traditional partnerships. Love is expressed through **practical provision**, financial security, and unwavering dependability. They require reliable partners who value order and shared commitments.",
+                career: "Excels in **structured, hierarchical roles** requiring administration, oversight, and policy enforcement. They are the backbone of organization, ensuring measurable goals are met efficiently and on schedule.",
+                careers_recommended: ["CEO/Manager", "Financial Officer", "Military Leader", "School Administrator", "Police Chief"],
+                self_awareness: "Growth lies in practicing **emotional humility** and accepting that logic isn't the sole motivator for everyone. They must learn to listen to new viewpoints without immediately dismissing them as inefficient.",
+            },
+            "ESTP": {
+                name: "The Entrepreneur",
+                description: "The energetic risk-taker who lives in the moment and solves problems with quick action.",
+                strengths: ["Bold, daring, and thrive under immediate pressure (crisis managers)", "Highly practical; masters of tools and hands-on, tangible solutions", "Charming, charismatic, and skilled at reading immediate environments", "Spontaneous, adaptable, and reject restrictive traditions"],
+                weaknesses: ["Impulsive and prone to reckless risk-taking; dislike long-term planning", "Easily bored by theory, abstraction, or slow-moving bureaucracy", "Can be emotionally blunt, insensitive, and struggle with deep commitment", "Prioritize immediate fun over necessary emotional or future considerations"],
+                relationships: "Seek excitement, **shared physical experiences**, and freedom. Partners must be flexible and ready for spontaneity, avoiding excessive emotional drama. They express affection through fun and generous, action-based gestures.",
+                career: "Thrives in **fast-paced, dynamic roles** where decisions must be made quickly and immediate, hands-on problem-solving is required. They enjoy freedom from bureaucracy and measurable results.",
+                careers_recommended: ["Salesperson", "Detective/Officer", "Paramedic", "Broker", "Stunt Performer"],
+                self_awareness: "They must learn that not all problems can be outrun or fixed with a quick action. Growth requires cultivating **foresight and reflective thought** to avoid repeating costly impulsive mistakes.",
+            },
+            "ESFJ": {
+                name: "The Consul",
+                description: "The cooperative social anchor, dedicated to maintaining harmony and serving the group.",
+                strengths: ["Warm, empathetic, and excellent at reading social and emotional needs", "Strong sense of duty, responsibility, and civic engagement", "Exceptional networkers who facilitate community and team cohesion", "Reliable, practical, and prioritize the comfort and well-being of others"],
+                weaknesses: ["Extremely sensitive to criticism; take disapproval as a deep personal attack", "Overly concerned with social status and obtaining external approval", "Avoid conflict at all costs, leading to suppressed feelings and resentment", "Can be needy or clingy, overly dependent on validation and appreciation"],
+                relationships: "Deeply committed, supportive, and nurturing. They thrive on **mutual affection and social inclusion**, dedicating themselves to their partner’s needs. They require clear, consistent verbal appreciation for their efforts.",
+                career: "Excels in fields that involve **direct service, care-giving, and facilitating positive social environments**. They are ideal for roles demanding high social intelligence and structured cooperation.",
+                careers_recommended: ["Nurse", "Elementary Teacher", "Social Worker", "Customer Service Manager", "Event Coordinator"],
+                self_awareness: "Key development is learning to **set healthy boundaries** and saying no without guilt. They must recognize that their inherent value isn't dependent on constant external approval or service to others.",
+            },
+            "ESFP": {
+                name: "The Entertainer",
+                description: "The enthusiastic and fun-loving spirit who finds joy and creativity in the present moment.",
+                strengths: ["Contagious enthusiasm, optimism, and highly charming", "Master of aesthetics, style, and sensory experiences", "Spontaneous, highly adaptable, and excellent at finding fun in any situation", "Warmly social; naturally draw attention and lift the mood of the room"],
+                weaknesses: ["Struggle profoundly with long-term planning and future consequences", "Easily distracted, disorganized, and prone to losing focus on details", "Impulsive spending/living, often driven by immediate sensory gratification", "Avoid deep or abstract discussions, preferring to keep interactions light"],
+                relationships: "Bring vitality and fun, seeking a partner who shares their **enthusiasm for life and sensory exploration**. They value fun, physical connection, and spontaneity over routine or heavy emotional introspection.",
+                career: "Best suited for **dynamic, interactive roles** where they can express creativity, engage people, or perform. They need variety, a stimulating atmosphere, and immediate, visible results.",
+                careers_recommended: ["Performer/Actor", "Event Planner", "Interior Designer", "Tour Guide", "Fashion Consultant"],
+                self_awareness: "Must cultivate **discipline and foresight**. Their growth is in valuing the necessary structure that converts spontaneous creative energy into lasting, successful projects and avoiding constant overcommitment.",
+            },
+            "ENTJ": {
+                name: "The Commander",
+                description: "The decisive, strategic architect of large-scale systems and ambitious, driven visions.",
+                strengths: ["Charismatic, inspiring leaders with a clear, long-range vision", "Highly efficient, systematic, and decisive in execution", "Possess an iron will and fearlessly take charge and delegate", "Excel at building complex, high-performing organizations"],
+                weaknesses: ["Can be domineering, intolerant of opposition, and arrogant", "Impatient with inefficiency, emotional arguments, or slow execution", "Often neglect the 'human element,' appearing emotionally distant or cold", "Overly competitive, viewing most interactions as battles to be won"],
+                relationships: "Approach relationships as a **strategic partnership**, valuing intellectual competence and unwavering honesty. They require partners who respect their drive and are strong enough to challenge them intellectually.",
+                career: "Dominates **executive and high-level leadership positions** demanding complex strategy and systemic implementation. They need authority, measurable impact, and freedom from routine oversight.",
+                careers_recommended: ["CEO", "Management Consultant", "Venture Capitalist", "Political Strategist", "High-level military officer"],
+                self_awareness: "Core challenge is developing **genuine empathy and diplomacy**. They must learn that commanding emotional buy-in is more effective than demanding logical compliance, and that vulnerability is not a weakness.",
+            },
+            "ENTP": {
+                name: "The Debater",
+                description: "The intellectual sparring partner, innovative, clever, and driven by conceptual novelty.",
+                strengths: ["Quick-witted, versatile, and brilliant at intellectual brainstorming", "See connections and possibilities others miss (conceptual masters)", "Energetic, persuasive communicators who challenge the status quo", "Objective, rational, and prioritize conceptual truth over social comfort"],
+                weaknesses: ["Can be relentlessly argumentative, contrarian, and insensitive", "Dislike routine and follow-through; prone to leaving projects unfinished", "Prone to boredom and scattered interests (analysis paralysis)", "May overthink, procrastinate, and struggle with emotional intimacy"],
+                relationships: "Value **intellectual sparring, freedom, and honesty**. They need partners who can keep up with their minds and accept that they intellectualize feelings. Emotional commitment can be difficult and slow to develop.",
+                career: "Ideal for **innovation, consulting, and conceptual problem-solving** roles that offer constant intellectual variety. They excel at initiation and debate, but require a partner for implementation.",
+                careers_recommended: ["Entrepreneur", "Consultant", "Software Architect", "Lawyer", "Inventor"],
+                self_awareness: "Needs to practice **committing to one idea long enough to realize its potential**. Growth comes from developing emotional filters and understanding that diplomacy and warmth facilitate better outcomes than pure, unfiltered logic.",
+            },
+            "ENFJ": {
+                name: "The Protagonist",
+                description: "The inspiring, charismatic leader who guides others toward a unified, greater purpose.",
+                strengths: ["Inspiring and charismatic orators with exceptional communication skills", "Highly empathetic; naturally tune into and harmonize group emotions", "Driven by idealistic vision and a deep desire for positive social change", "Natural motivators focused on facilitating the growth of others"],
+                weaknesses: ["Can be overly idealistic, struggling with harsh realities and necessary compromises", "Take criticism deeply personally, seeing it as a moral or personal failure", "Prone to over-helping, boundary-crossing, and neglecting their own needs", "May feel immense pressure to live up to their own high-minded ideals"],
+                relationships: "Highly romantic, seeking a deep, **meaningful soulmate connection** based on shared ethics. They are devoted to their partner's growth but require reciprocal emotional stability and self-care from their partner.",
+                career: "Excels in roles involving **guiding, inspiring, and counseling**. Their purpose is paramount, making them suited for fields where they can mentor, lead, or advocate for humanitarian causes.",
+                careers_recommended: ["Teacher/Professor", "Counselor/Therapist", "HR Manager", "Politician/Activist", "Executive Coach"],
+                self_awareness: "Must prioritize **emotional self-care and boundary setting**. They need to accept that they cannot save everyone and that protecting their own well-being is essential to maintaining their inspirational energy.",
+            },
+            "ENFP": {
+                name: "The Campaigner",
+                description: "The passionate, imaginative free spirit, constantly exploring new ideas and possibilities.",
+                strengths: ["Highly creative and innovative masters of possibility generation", "Contagiously enthusiastic, optimistic, and charming", "Exceptional people skills; easily connect with diverse groups of people", "Authentic, open-minded, and driven by alignment with personal values"],
+                weaknesses: ["Easily overwhelmed, stressed, and struggle with essential structure or details", "Poor long-term planners, often lacking follow-through on minor tasks", "Fear of missing out (**FOMO**) leads to overcommitment and scattered energy", "Can be disorganized and prone to self-doubt or emotional instability under stress"],
+                relationships: "Seek profound **emotional authenticity and a soulmate-level connection**. They bring vitality and need a partner who cherishes their intellectual curiosity and provides a gentle, stable anchor for their energy.",
+                career: "Needs roles that offer **creative freedom, social interaction, and value alignment**. They excel at initiation, brainstorming, and inspiring teams, but require flexible environments that tolerate disorganization.",
+                careers_recommended: ["Designer/Artist", "Journalist", "Therapist", "Marketing Director", "Life Coach"],
+                self_awareness: "Growth requires developing **mechanisms for filtering and prioritizing** their boundless ideas. They need to practice discipline to complete key projects and translate their grand visions into manageable, tangible steps.",
+            },
+            "ISTJ": {
+                name: "The Logistician",
+                description: "The meticulous, reliable backbone of any system, valuing duty, logic, and tradition.",
+                strengths: ["Unquestionably reliable; the most responsible and dutiful type", "Meticulous detail-oriented memory for facts, rules, and precedents", "Strong, unwavering work ethic and perseverance until tasks are finished", "Calm, practical, and grounded in verifiable reality and established methods"],
+                weaknesses: ["Rigid and highly resistant to change, prioritizing the past over innovation", "Difficulty expressing emotion or empathy, often appearing cold or aloof", "Overly critical of others' perceived incompetence or lack of discipline", "Tend to take rules and processes too literally, struggling with situational flexibility"],
+                relationships: "Show love through **unwavering dependability, loyalty, and practical service**. They need partners who respect their privacy and methodical need for order. Emotional connection is built slowly on consistent reliability.",
+                career: "Excels in fields requiring **precision, accuracy, dedication, and adherence to proven methods**. They stabilize organizations through their meticulous maintenance of systems and tradition.",
+                careers_recommended: ["Accountant", "Engineer", "Data Analyst", "Military Officer", "Medical Doctor (Specialist)"],
+                self_awareness: "Must work on communicating appreciation and emotional support more openly. They need to realize that **new methods can increase efficiency** and that a little flexibility can lead to better long-term results.",
+            },
+            "ISTP": {
+                name: "The Virtuoso",
+                description: "The independent, hands-on troubleshooter who masters tools and understands mechanics.",
+                strengths: ["Master of tools and systems; excel at rapid diagnosis and practical fixes", "Logical, objective, and focus intensely on observable facts", "Spontaneous, observational, and excellent at quickly processing sensory data", "Driven by a need for autonomy and mastering a technical craft"],
+                weaknesses: ["Insensitive, aloof, and often ignore others' emotional needs", "Dislike commitment, rules, and any long-term structure that limits freedom", "Risk-takers; prone to impulsivity and seeking immediate sensory thrills", "Easily bored by theory, abstraction, or verbose emotional discussions"],
+                relationships: "Value **personal space, freedom, and self-sufficiency**. They express affection through shared activities, practical help, and solving tangible problems. They require undemanding partners who enjoy physical exploration.",
+                career: "Thrives in **hands-on, problem-solving roles** that require technical skill, freedom, and quick, practical thinking. They are happiest when they can be experts who build, repair, or operate complex equipment.",
+                careers_recommended: ["Mechanic/Technician", "Pilot", "Software Developer", "Forensics Investigator", "Architect (hands-on)"],
+                self_awareness: "Needs to practice **articulating their internal thoughts and feelings**. Their core growth is accepting that a degree of necessary commitment and long-term planning prevents their impulsivity from sabotaging future potential.",
+            },
+            "ISFJ": {
+                name: "The Defender",
+                description: "The compassionate guardian, loyal, hardworking, and quietly devoted to service.",
+                strengths: ["Warm, compassionate, and excel at providing practical, emotional care", "Reliable, patient, and exceptional memory for details about people", "Strong traditional values and a quiet, deeply felt sense of duty", "Dedicated to service, ensuring the comfort and safety of their loved ones"],
+                weaknesses: ["Avoid conflict fiercely, leading to resentment and unaddressed issues", "Overly humble and self-effacing, rarely taking credit for their extensive efforts", "Highly sensitive; take work-related criticism too personally", "Can be easily exploited due to reluctance to ask for help or recognition"],
+                relationships: "Extremely dedicated, finding deep joy in **serving their partner's needs and maintaining stability**. They express love through consistent acts of service, attention to detail, and a focus on home comfort.",
+                career: "Excels in **care-giving and supportive roles** where their meticulous dedication benefits individuals or small groups directly. They prioritize safety, service, and upholding established standards of care.",
+                careers_recommended: ["Nurse", "Librarian", "Elementary Teacher", "Office Administrator", "Social Worker"],
+                self_awareness: "Key developmental task is **self-assertion**. They must learn to openly communicate their needs and understand that their contributions are valuable and deserve to be recognized and celebrated.",
+            },
+            "ISFP": {
+                name: "The Adventurer",
+                description: "The sensitive, artistic free spirit, guided by inner values and sensory experience.",
+                strengths: ["Highly creative and artistic, using aesthetics to express deep values", "Charming, gentle, and deeply connected to the sensory world around them", "Values freedom, spontaneity, and authenticity above rigid structure", "Loyal to their inner moral compass and those they care deeply about"],
+                weaknesses: ["Highly unpredictable and impulsive, often changing life directions suddenly", "Avoids confrontation and criticism, which they find intensely painful", "Overly private and withdrawn, making it difficult for others to get close", "Struggles with abstract planning, routine, and practical resource management"],
+                relationships: "Seek a deep, **authentic emotional and sensory connection**. They express love through shared aesthetic experiences, quiet presence, and creative gifts. They need space to explore and a partner who respects their inner privacy.",
+                career: "Needs roles that allow **personal, artistic expression and freedom from strict rules**. They thrive in hands-on, creative, or restorative work where their personal values and aesthetic sense can shine.",
+                careers_recommended: ["Artist/Sculptor", "Musician", "Chef/Baker", "Physical Therapist", "Veterinarian"],
+                self_awareness: "The challenge is accepting that **structure can enable creativity** rather than stifle it. They must learn to manage their vulnerability to criticism and translate their powerful inner values into external, practical goals.",
+            },
+            "INTJ": {
+                name: "The Architect",
+                description: "The master strategist, driven by insight, independence, and long-term complex planning.",
+                strengths: ["Highly strategic, intelligent, and insightful visionaries", "Independent, hardworking, and require little external motivation", "Excel at designing and implementing complex, long-range systems", "Driven by competence, knowledge mastery, and objective truth"],
+                weaknesses: ["Can be arrogant and highly dismissive of illogical or incompetent people", "Impatient with social rituals, unnecessary rules, or inefficiency", "Overly analytical, struggling to manage or express complex emotions", "Prone to social withdrawal, intellectualizing feelings, and appearing aloof"],
+                relationships: "Value **intellectual compatibility and fierce loyalty**. They approach connection logically but are deeply committed once a partner is 'vetted.' They require independence and a partner who can meet them on their mental level.",
+                career: "Thrives in **complex, strategic, and theoretical fields** where they can design, research, and implement systems. They need high autonomy and the challenge of mastering profound bodies of knowledge.",
+                careers_recommended: ["Scientist/Researcher", "Systems Analyst", "Investment Banker", "Professor (STEM)", "Strategic Planner"],
+                self_awareness: "Must consciously work to develop **social diplomacy and human understanding**. They need to realize that effective strategy requires human capital, and a touch of warmth accelerates buy-in and success.",
+            },
+            "INTP": {
+                name: "The Logician",
+                description: "The innovative, detached intellectual, relentlessly seeking knowledge and conceptual truth.",
+                strengths: ["Brilliant, objective, and creative theoretical thinkers", "Exceptional at pattern recognition and deconstructing complex problems", "Prioritize logical truth above all; open-minded and objective", "Intellectually curious; possess a vast and intricate conceptual knowledge base"],
+                weaknesses: ["Struggle to finish projects or apply theory (analysis paralysis)", "Socially awkward, aloof, and highly uncomfortable with small talk or ritual", "Dislike rules, routine, and any external structure; prone to disorganization", "Avoid emotional expression, finding the management of feelings messy and illogical"],
+                relationships: "Seek **intellectual sparring, mutual independence, and honesty**. They view mental compatibility as the highest intimacy, struggling to communicate or manage deep emotional needs effectively.",
+                career: "Best suited for **deep research, conceptual work, and technical innovation** free from bureaucracy. They are innovators who value truth and logic, excelling in theoretical and technical problem-solving.",
+                careers_recommended: ["Mathematician", "Philosopher", "University Researcher", "Technical Writer", "Data Scientist"],
+                self_awareness: "Growth lies in prioritizing the conversion of ideas into practical impact. They need to practice **translating their complex logic into understandable terms** and accepting that emotional data is still data worth analyzing.",
+            },
+            "INFJ": {
+                name: "The Advocate",
+                description: "The quiet, determined idealist, working tirelessly for meaningful change and humanitarian causes.",
+                strengths: ["Deeply insightful and intuitive; often anticipate future outcomes", "Inspiring and persuasive communicators of profound purpose", "Creative and idealistic, committed to realizing their humanitarian visions", "Highly focused and determined to follow through on their deepest convictions"],
+                weaknesses: ["Prone to **burnout and isolation** from constantly taking on others' burdens", "Can be overly sensitive to criticism and intense disharmony", "High, often unattainable expectations for themselves and their vision", "Difficulty fully opening up, maintaining a private wall around their true self"],
+                relationships: "Seek a **soulmate-level bond** based on shared values and emotional depth. They are selfless and nurturing, needing a partner who respects their private nature and champions their strong, moral purpose.",
+                career: "Excels in **meaningful, purpose-driven work** that facilitates human growth or social justice. They need their work to align directly with their strong moral compass and desire to make a difference.",
+                careers_recommended: ["Counselor/Therapist", "Writer/Author", "Psychologist", "Humanitarian Activist", "Clergy/Minister"],
+                self_awareness: "Core challenge is **balancing idealism with realism** and prioritizing self-preservation. They must practice setting boundaries and accepting that they cannot solve all the world's problems alone.",
+            },
+            "INFP": {
+                name: "The Mediator",
+                description: "The empathetic, creative idealist, guided by an intense inner moral compass and authenticity.",
+                strengths: ["Deeply empathetic, compassionate, and naturally tune into others' feelings", "Talented writers and artists; use creativity as a channel for inner values", "Idealistic, open-minded, and champion the underdogs and misfits", "Driven by a quest for inner harmony and living with profound authenticity"],
+                weaknesses: ["Highly vulnerable to criticism, taking objective feedback as a personal attack", "Avoids conflict and practical realities, leading to deep procrastination", "Prone to melancholy, self-doubt, and feeling isolated or misunderstood", "Can be profoundly disorganized, lacking focus on sequential, practical tasks"],
+                relationships: "Seek a profound **emotional and spiritual connection** based on absolute sincerity. They are gentle, supportive, and require a partner who appreciates their intense inner world and unique perspective.",
+                career: "Needs roles that align perfectly with their **personal values** and allow for creative, autonomous expression. They are driven by meaning and should avoid bureaucratic or high-pressure, fact-driven environments.",
+                careers_recommended: ["Therapist/Counselor", "Poet/Novelist", "Graphic Designer", "Social Justice Worker", "Librarian"],
+                self_awareness: "The core challenge is transitioning from idealistic thought to **concrete action**. They need to build resistance to critique and develop simple organizational structures to support the realization of their creative visions.",
+            }
+        };
+
+        // --- Core Logic for Displaying Results ---
+
+        let currentTypeData = null; // Store the data globally once loaded
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Get the type from the URL parameter
+            const params = new URLSearchParams(window.location.search);
+            const mbtiType = params.get('type');
+
+            // 2. Get the display elements
+            const resultTypeElement = document.getElementById('result-type');
+            const resultTaglineElement = document.getElementById('result-tagline');
+            const resultDescriptionSummaryElement = document.getElementById('result-description-summary');
+            const tabButtonsContainer = document.getElementById('tab-buttons');
+
+            // 3. Find and store the data
+            if (mbtiType && mbtiType.length === 4) {
+                const standardizedType = mbtiType.toUpperCase();
+                currentTypeData = TYPE_DETAILS[standardizedType];
+
+                if (currentTypeData) {
+                    // Update main result card
+                    resultTypeElement.textContent = standardizedType;
+                    resultTaglineElement.textContent = currentTypeData.name;
+                    resultDescriptionSummaryElement.textContent = currentTypeData.description;
+
+                    // Initialize the detailed tabs (default to Strengths)
+                    renderTabContent('strengths');
+                } else {
+                    // Handle error if type is not found
+                    resultTypeElement.textContent = "N/A";
+                    resultTaglineElement.textContent = "Type Not Found";
+                    resultDescriptionSummaryElement.textContent = "The personality type could not be identified or is invalid.";
+                }
+            } else {
+                // Handle error if no type parameter is present
+                resultTypeElement.textContent = "Error";
+                resultTaglineElement.textContent = "No Result";
+                resultDescriptionSummaryElement.textContent = "Could not retrieve your personality type. Please return to the test page.";
+            }
+
+            // 4. Attach event listeners to tab buttons
+            tabButtonsContainer.addEventListener('click', (e) => {
+                const button = e.target.closest('.tab-button');
+                if (button) {
+                    const category = button.dataset.tab;
+                    // Reset active states
+                    document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active', 'bg-red-700'));
+                    document.querySelectorAll('.tab-button').forEach(btn => btn.classList.add('bg-red-500'));
+
+                    // Set new active state
+                    button.classList.add('active', 'bg-red-700');
+                    button.classList.remove('bg-red-500');
+
+                    renderTabContent(category);
+                }
+            });
+
+        });
+
+
+        // Function to render the content based on the selected category
+        function renderTabContent(category) {
+            if (!currentTypeData) return;
+
+            const contentContainer = document.getElementById('tab-content-container');
+            let content = '';
+
+            // --- Special Case: Career Tab ---
+            if (category === 'career' && currentTypeData.careers_recommended) {
+                // General Career Description
+                content += `<h4 class="text-2xl font-bold text-red-800 mb-4">${currentTypeData.name} in the Workplace</h4>`;
+                content += `<p class="text-gray-700 mb-8 leading-relaxed">${currentTypeData.career}</p>`;
+
+                // Recommended Careers List
+                content += `<h4 class="text-xl font-bold text-red-600 mb-3 border-b border-red-300 pb-1">Top Recommended Career Paths</h4>`;
+                content += `<ul class="detail-list space-y-2 text-gray-700 mb-8">`;
+                currentTypeData.careers_recommended.forEach(item => {
+                    content += `<li>${item}</li>`;
+                });
+                content += `</ul>`;
+            }
+            // --- Standard List Categories (Strengths, Weaknesses) ---
+            else if (Array.isArray(currentTypeData[category])) {
+                content += `<h4 class="text-2xl font-bold text-red-800 mb-4">${category.charAt(0).toUpperCase() + category.slice(1)}</h4>`;
+                content += `<ul class="detail-list space-y-3 text-gray-700">`;
+                currentTypeData[category].forEach(item => {
+                    content += `<li>${item}</li>`;
+                });
+                content += `</ul>`;
+            }
+            // --- Standard Paragraph Categories (Relationships, Self-Awareness) ---
+            else if (typeof currentTypeData[category] === 'string') {
+                content += `<h4 class="text-2xl font-bold text-red-800 mb-4">${category.replace('_', ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}</h4>`;
+                content += `<p class="text-gray-700 leading-relaxed">${currentTypeData[category]}</p>`;
+            } else {
+                content += `<p class="text-gray-500 italic">Information for this category is currently unavailable.</p>`;
+            }
+
+            contentContainer.innerHTML = content;
+        }
+    </script>
+    
+</body>
+<footer class="text-center text-xs text-gray-600 mt-10 pb-4">
+    &copy; 2025 PersonaPath.
+</footer>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBTI Test - About</title>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <style>
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .bounce-letter {
+      display: inline-block;
+      animation: bounce 0.6s infinite ease-in-out;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-300 via-pink-200 to-yellow-100 text-black min-h-screen overflow-x-hidden">
+
+  <div class="relative z-10 px-4 sm:px-6 md:px-12 py-10 max-w-7xl mx-auto">
+
+  <!-- Header/Navigation (UPDATED) -->
+    <header
+        class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-white/60 backdrop-blur-md rounded-lg px-6 py-4 mb-10 shadow text-black">
+        <div class="text-xl font-bold">PersonaPath</div>
+        <nav class="flex flex-wrap justify-center items-center gap-4 text-sm font-medium">
+            <a href="about.html" class="bg-red-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-red-700 transition duration-150 shadow-md">About</a>
+            <a href="types.html" class="bg-red-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-red-700 transition duration-150 shadow-md">Types</a>
+            <a href="login.html" class="bg-red-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-red-700 transition duration-150 shadow-md">Login</a>
+        </nav>
+    </header>
+
+    <h1
+      class="text-5xl sm:text-8xl lg:text-8xl font-black text-center bg-clip-text text-transparent bg-gradient-to-r from-red-900 via-pink-400 to-yellow-200 tracking-wide uppercase mb-6">
+      MBTI
+    </h1>
+
+    <section data-aos="fade-up" data-aos-duration="800" class="space-y-6 text-base sm:text-lg mb-10">
+      <div class="bg-white bg-opacity-10 backdrop-blur-md p-6 sm:p-8 md:p-10 rounded-xl leading-relaxed shadow-lg">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4 text-red-800 text-center">What is the MBTI?</h2>
+        <p class="mb-4">
+          The <strong>Myers-Briggs Type Indicator (MBTI)</strong> is a self-report questionnaire that helps people understand how they naturally think, act, and interact. It sorts personality differences into four key areas, leading to 16 distinct personality types.
+        </p>
+        <p class="font-semibold text-red-700">
+          Combining one trait from each pair gives 16 personality types, such as <strong>INFP</strong> or <strong>ESTJ</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section data-aos="fade-up" data-aos-duration="800" data-aos-delay="200" class="mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-red-800 text-center">The Four Dimensions</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white bg-opacity-10 backdrop-blur-md p-6 rounded-xl shadow-lg border-l-4 border-yellow-500" data-aos="zoom-in" data-aos-delay="300">
+          <h3 class="text-xl font-semibold mb-2">Extraversion (E) vs. Introversion (I)</h3>
+          <p class="text-sm">Where you direct your energy: from people and activity (E) vs. quiet reflection and solitude (I).</p>
+        </div>
+        <div class="bg-white bg-opacity-10 backdrop-blur-md p-6 rounded-xl shadow-lg border-l-4 border-pink-500" data-aos="zoom-in" data-aos-delay="400">
+          <h3 class="text-xl font-semibold mb-2">Sensing (S) vs. Intuition (N)</h3>
+          <p class="text-sm">How you take in information: focusing on facts and details (S) vs. patterns and possibilities (N).</p>
+        </div>
+        <div class="bg-white bg-opacity-10 backdrop-blur-md p-6 rounded-xl shadow-lg border-l-4 border-indigo-500" data-aos="zoom-in" data-aos-delay="500">
+          <h3 class="text-xl font-semibold mb-2">Thinking (T) vs. Feeling (F)</h3>
+          <p class="text-sm">How you make decisions: relying on objective logic and analysis (T) vs. values and impact on others (F).</p>
+        </div>
+        <div class="bg-white bg-opacity-10 backdrop-blur-md p-6 rounded-xl shadow-lg border-l-4 border-green-500" data-aos="zoom-in" data-aos-delay="600">
+          <h3 class="text-xl font-semibold mb-2">Judging (J) vs. Perceiving (P)</h3>
+          <p class="text-sm">How you organize your life: preferring structure and planning (J) vs. flexibility and spontaneity (P).</p>
+        </div>
+      </div>
+    </section>
+    
+    <section data-aos="fade-left" data-aos-duration="1000" class="text-center px-2 py-6 mb-10">
+      <h2 class="text-red-800 text-3xl font-bold mb-3">Why Take the PersonaPath Test?</h2>
+      <p class="text-black text-base font-normal max-w-4xl mx-auto mb-8">
+        Unlock the secrets of your personality and understand how you interact with the world to make informed decisions and improve your relationships.
+      </p>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-6 px-4">
+        <div class="flex flex-col gap-2 p-4 bg-white/10 backdrop-blur-md rounded-lg border border-yellow-800 text-black" data-aos="zoom-in">
+          <h3 class="font-bold text-lg">Self-Awareness</h3>
+          <p class="text-sm">Know your strengths, weaknesses, and potential for personal growth.</p>
+        </div>
+        <div class="flex flex-col gap-2 p-4 bg-white/10 backdrop-blur-md rounded-lg border border-yellow-800 text-black" data-aos="zoom-in" data-aos-delay="100">
+          <h3 class="font-bold text-lg">Career Guidance</h3>
+          <p class="text-sm">Identify roles that naturally align with your core personality type.</p>
+        </div>
+        <div class="flex flex-col gap-2 p-4 bg-white/10 backdrop-blur-md rounded-lg border border-yellow-800 text-black" data-aos="zoom-in" data-aos-delay="200">
+          <h3 class="font-bold text-lg">Relationship Insights</h3>
+          <p class="text-sm">Improve communication by appreciating different thinking styles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-aos="zoom-in" data-aos-duration="1000" class="text-center px-1 py-10">
+      <h2 class="text-red-800 text-3xl font-bold">Ready to Uncover Your True Self?</h2>
+      <p class="text-black text-lg mt-4 max-w-4xl mx-auto">
+        Take the Personapath personality test and unlock your full potential today.
+      </p>
+
+      <div class="mt-8">
+        <a href="home.html"
+          class="inline-block bg-red-600 text-black font-bold text-lg px-8 py-4 rounded-full shadow hover:bg-red-700 transition duration-300 transform hover:scale-105">
+          Back
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      easing: 'ease-in-out',
+      duration: 700
+    });
+  </script>
+  
+</body>
+<footer class="text-center text-xs text-gray-600 mt-10 pb-4">
+      © 2025 PersonaPath.
+    </footer>
+</html>
